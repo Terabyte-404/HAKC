@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devotional Nuggets - HAKC</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>HAKC</h1>
+                <p class="tagline">House of Apostolic Kingdom Church</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="sermons.html">Sermons</a></li>
+                <li><a href="devotions.html" class="active">Devotions</a></li>
+                <li><a href="donations.html">Giving</a></li>
+                <li><a href="prayers.html">Prayer</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Devotional Nuggets</h1>
+            <p>Weekly spiritual encouragement from our pastor</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="content" id="main">
+        <div class="container">
+            <div class="devotions-intro">
+                <p>Receive weekly spiritual nuggets of truth and encouragement to strengthen your faith journey.</p>
+            </div>
+
+            <!-- Filter/Sort Options -->
+            <div class="devotions-controls">
+                <input type="text" id="searchDevotions" placeholder="Search devotions..." class="search-box">
+                <select id="sortDevotions" class="sort-select">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+            </div>
+
+            <!-- Devotions Grid -->
+            <div id="devotionsContainer" class="devotions-grid">
+                <!-- Devotions will be loaded here from localStorage -->
+                <div class="loading-message">
+                    <p>Loading devotional nuggets...</p>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="empty-state hidden">
+                <h3>No Devotions Yet</h3>
+                <p>Check back soon for inspiring devotional nuggets from our pastor!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Devotion Modal (for full reading) -->
+    <div id="devotionModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeDevotionModal()">&times;</button>
+            <div id="modalDevotionContent">
+                <!-- Content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 House of Apostolic Kingdom Church (HAKC). All rights reserved.</p>
+            <p>Contact: info@hakc.church | Phone: (XXX) XXX-XXXX</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/devotions.js"></script>
+</body>
+</html>

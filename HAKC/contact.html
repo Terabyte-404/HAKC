@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - HAKC</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>HAKC</h1>
+                <p class="tagline">House of Apostolic Kingdom Church</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="sermons.html">Sermons</a></li>
+                <li><a href="devotions.html">Devotions</a></li>
+                <li><a href="donations.html">Giving</a></li>
+                <li><a href="prayers.html">Prayer</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="content" id="main">
+        <div class="container">
+            <div class="contact-content">
+                <!-- Contact Information -->
+                <div class="contact-info-section">
+                    <h2>Get In Touch</h2>
+                    
+                    <div class="contact-grid">
+                        <div class="contact-card">
+                            <h3>📍 Address</h3>
+                            <p>123 Faith Street<br>
+                            Your City, ST 12345<br>
+                            United States</p>
+                        </div>
+
+                        <div class="contact-card">
+                            <h3>📞 Phone</h3>
+                            <p>Main Line: (XXX) XXX-XXXX<br>
+                            Fax: (XXX) XXX-XXXX</p>
+                        </div>
+
+                        <div class="contact-card">
+                            <h3>📧 Email</h3>
+                            <p>General Inquiry: info@hakc.church<br>
+                            Events: events@hakc.church<br>
+                            Support: support@hakc.church</p>
+                        </div>
+
+                        <div class="contact-card">
+                            <h3>🕐 Office Hours</h3>
+                            <p>Monday - Friday: 9:00 AM - 5:00 PM<br>
+                            Saturday: 10:00 AM - 2:00 PM<br>
+                            Sunday: After Service</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-section">
+                    <h2>Send Us a Message</h2>
+                    <form id="contactForm" onsubmit="handleContactForm(event)">
+                        <div class="form-group">
+                            <label for="contactName">Full Name *</label>
+                            <input type="text" id="contactName" name="name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contactEmail">Email Address *</label>
+                                <input type="email" id="contactEmail" name="email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactPhone">Phone Number</label>
+                                <input type="tel" id="contactPhone" name="phone">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactSubject">Subject *</label>
+                            <select id="contactSubject" name="subject" required>
+                                <option value="">Select a subject</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="membership">Membership/Joining</option>
+                                <option value="events">Events & Functions</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="volunteering">Volunteering</option>
+                                <option value="technical">Technical Issue</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage">Message *</label>
+                            <textarea id="contactMessage" name="message" rows="8" placeholder="Please share your message..." required></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- FAQs -->
+            <div class="faqs-section">
+                <h2>Frequently Asked Questions</h2>
+                
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <h4 onclick="toggleFAQ(this)">What are your Sunday service times?</h4>
+                        <p class="faq-answer">Our main worship service is every Sunday from 10:00 AM to 12:00 PM. We also offer a youth service on Fridays at 6:00 PM.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h4 onclick="toggleFAQ(this)">How can I get involved in church activities?</h4>
+                        <p class="faq-answer">We have many ways to get involved! You can join us for service, volunteer for events, join a prayer group, or participate in our various ministries. Contact us to learn more.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h4 onclick="toggleFAQ(this)">Do you have a children's program?</h4>
+                        <p class="faq-answer">Yes! We offer age-appropriate children's ministry during Sunday services. Our children's program focuses on Bible teaching and activities suitable for their age group.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h4 onclick="toggleFAQ(this)">How do I submit a prayer request?</h4>
+                        <p class="faq-answer">You can submit prayer requests through our website at the Prayer Requests page, by calling us, or in person at our office.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h4 onclick="toggleFAQ(this)">Is there parking available?</h4>
+                        <p class="faq-answer">Yes, we have ample free parking available for all our members and guests. Handicapped accessible parking is also available.</p>
+                    </div>
+
+                    <div class="faq-item">
+                        <h4 onclick="toggleFAQ(this)">How can I support the church financially?</h4>
+                        <p class="faq-answer">There are several ways to give: online through our website, by text message, in-person during services, or by bank transfer. Visit our Giving page for more details.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 House of Apostolic Kingdom Church (HAKC). All rights reserved.</p>
+            <p>Contact: info@hakc.church | Phone: (XXX) XXX-XXXX</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

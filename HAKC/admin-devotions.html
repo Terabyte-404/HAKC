@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Devotional Nugget - HAKC Admin</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>HAKC Admin</h1>
+                <p class="tagline">Devotional Nuggets Manager</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="admin-devotions.html" class="active">Post Devotion</a></li>
+                <li><a href="devotions.html">View All</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Post Devotional Nugget</h1>
+            <p>Share your weekly spiritual encouragement with the congregation</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="content" id="main">
+        <div class="container">
+            <div class="admin-section">
+                <!-- Post Form -->
+                <div class="devotion-form-wrapper">
+                    <h2>Create New Devotional Nugget</h2>
+                    <p class="form-description">Share a 300-word nugget of spiritual encouragement with the congregation.</p>
+
+                    <form id="devotionForm" class="devotion-form">
+                        <div class="form-group">
+                            <label for="devotionTitle">Title *</label>
+                            <input type="text" id="devotionTitle" name="title" maxlength="100" placeholder="e.g., Faith Over Fear" required>
+                            <span class="char-count"><span id="titleCount">0</span>/100</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="devotionContent">Your Message (300 Words) *</label>
+                            <textarea id="devotionContent" name="content" rows="12" maxlength="300" placeholder="Write your 300-word devotional nugget here..." required></textarea>
+                            <div class="content-info">
+                                <span class="char-count"><span id="contentCount">0</span>/300 words</span>
+                                <span class="word-warning" id="wordWarning"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="devotionTopic">Topic/Category</label>
+                            <select id="devotionTopic" name="topic">
+                                <option value="">Select a topic</option>
+                                <option value="faith">Faith</option>
+                                <option value="prayer">Prayer</option>
+                                <option value="love">Love</option>
+                                <option value="hope">Hope</option>
+                                <option value="grace">Grace</option>
+                                <option value="forgiveness">Forgiveness</option>
+                                <option value="purpose">Purpose</option>
+                                <option value="trust">Trust</option>
+                                <option value="joy">Joy</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="devotionScripture">Scripture Reference (Optional)</label>
+                            <input type="text" id="devotionScripture" name="scripture" placeholder="e.g., Psalm 23:1-6">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="devotionAuthor">Author Name</label>
+                            <input type="text" id="devotionAuthor" name="author" placeholder="Your name or 'Pastor [Name]'" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Post Devotion</button>
+                            <button type="reset" class="btn btn-secondary">Clear</button>
+                        </div>
+                    </form>
+
+                    <div id="successMessage" class="success-message hidden">
+                        <h3>✓ Devotion Posted Successfully!</h3>
+                        <p>Your devotional nugget has been shared with the congregation.</p>
+                        <a href="devotions.html" class="btn btn-small">View Devotions</a>
+                    </div>
+                </div>
+
+                <!-- Recent Posts -->
+                <div class="recent-devotions">
+                    <h2>Recent Devotions</h2>
+                    <p class="form-description">Your 5 most recent devotional posts.</p>
+                    
+                    <div id="recentDevotionsContainer" class="recent-list">
+                        <p class="loading">Loading...</p>
+                    </div>
+                </div>
+
+                <!-- Tips -->
+                <div class="admin-tips">
+                    <h3>💡 Tips for Great Devotions</h3>
+                    <ul>
+                        <li><strong>Keep it focused:</strong> One main spiritual truth per devotion</li>
+                        <li><strong>Be relatable:</strong> Share personal experiences or real-life applications</li>
+                        <li><strong>Include Scripture:</strong> Ground your message in God's Word</li>
+                        <li><strong>Encourage action:</strong> End with a practical step or reflection question</li>
+                        <li><strong>Stay positive:</strong> Inspire hope and faith in the congregation</li>
+                        <li><strong>Exactly 300 words:</strong> Use the word counter to stay within the limit</li>
+                        <li><strong>Post consistently:</strong> Share 3 times per week for maximum impact</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 House of Apostolic Kingdom Church (HAKC). All rights reserved.</p>
+            <p>Admin Panel - Devotional Nuggets Manager</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/devotions.js"></script>
+</body>
+</html>

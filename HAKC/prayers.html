@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prayer Requests - HAKC</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>HAKC</h1>
+                <p class="tagline">House of Apostolic Kingdom Church</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="sermons.html">Sermons</a></li>
+                <li><a href="devotions.html">Devotions</a></li>
+                <li><a href="donations.html">Giving</a></li>
+                <li><a href="prayers.html" class="active">Prayer</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Prayer Requests</h1>
+            <p>Share your prayer needs and join our prayer community</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="content" id="main">
+        <div class="container">
+            <!-- Prayer Introduction -->
+            <div class="prayer-intro">
+                <h2>The Power of Prayer</h2>
+                <p>Prayer is at the heart of our community. We believe in the power of united prayer and intercession. If you have a prayer request, please share it with us and our prayer warriors will lift your needs before the throne of God.</p>
+            </div>
+
+            <div class="prayer-content">
+                <!-- Prayer Request Form -->
+                <div class="prayer-form-section">
+                    <h2>Submit a Prayer Request</h2>
+                    <form id="prayerForm" onsubmit="handlePrayerSubmission(event)">
+                        <div class="form-group">
+                            <label for="prayerName">Your Name</label>
+                            <input type="text" id="prayerName" name="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prayerEmail">Email Address</label>
+                            <input type="email" id="prayerEmail" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prayerCategory">Prayer Category</label>
+                            <select id="prayerCategory" name="category">
+                                <option value="">Select a category</option>
+                                <option value="health">Health & Healing</option>
+                                <option value="family">Family Matters</option>
+                                <option value="work">Work & Career</option>
+                                <option value="finances">Financial Needs</option>
+                                <option value="spiritual">Spiritual Growth</option>
+                                <option value="relationships">Relationships</option>
+                                <option value="loss">Loss & Comfort</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prayerRequest">Your Prayer Request</label>
+                            <textarea id="prayerRequest" name="request" rows="6" placeholder="Please share your prayer request..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prayerPrivacy">
+                                <input type="checkbox" id="prayerPrivacy" name="private" checked>
+                                Keep this prayer request private (only visible to prayer team)
+                            </label>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Submit Prayer Request</button>
+                        </div>
+                    </form>
+                    <p class="form-note">Your prayer request has been received and will be prayed over by our prayer team.</p>
+                </div>
+
+                <!-- Public Prayer Requests -->
+                <div class="prayers-list-section">
+                    <h2>Prayer Needs</h2>
+                    <p>Here are some prayer needs shared by our community members:</p>
+                    
+                    <div class="prayers-list">
+                        <div class="prayer-request-card">
+                            <div class="prayer-header">
+                                <h4>Healing and Strength</h4>
+                                <span class="prayer-category">Health & Healing</span>
+                            </div>
+                            <p>Please pray for [Name] as they recover from recent surgery. Pray for strength, healing, and God's sustaining grace during this time.</p>
+                            <div class="prayer-meta">
+                                <small>Submitted 2 days ago</small>
+                                <button class="btn-icon" onclick="addPrayerSupport(this)">❤️ Pray (12)</button>
+                            </div>
+                        </div>
+
+                        <div class="prayer-request-card">
+                            <div class="prayer-header">
+                                <h4>Family Reconciliation</h4>
+                                <span class="prayer-category">Family Matters</span>
+                            </div>
+                            <p>Pray for God's healing and reconciliation in our family. We appreciate your intercession as we seek to restore broken relationships.</p>
+                            <div class="prayer-meta">
+                                <small>Submitted 1 week ago</small>
+                                <button class="btn-icon" onclick="addPrayerSupport(this)">❤️ Pray (8)</button>
+                            </div>
+                        </div>
+
+                        <div class="prayer-request-card">
+                            <div class="prayer-header">
+                                <h4>Job Search</h4>
+                                <span class="prayer-category">Work & Career</span>
+                            </div>
+                            <p>Please lift up [Name] as they search for employment. Pray for wisdom, favor, and that God opens the right doors at the right time.</p>
+                            <div class="prayer-meta">
+                                <small>Submitted 3 days ago</small>
+                                <button class="btn-icon" onclick="addPrayerSupport(this)">❤️ Pray (15)</button>
+                            </div>
+                        </div>
+
+                        <div class="prayer-request-card">
+                            <div class="prayer-header">
+                                <h4>Financial Breakthrough</h4>
+                                <span class="prayer-category">Financial Needs</span>
+                            </div>
+                            <p>Praying for God's provision and breakthrough in financial difficulties. Trust Him to provide and guide us to stability.</p>
+                            <div class="prayer-meta">
+                                <small>Submitted 5 days ago</small>
+                                <button class="btn-icon" onclick="addPrayerSupport(this)">❤️ Pray (20)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 House of Apostolic Kingdom Church (HAKC). All rights reserved.</p>
+            <p>Contact: info@hakc.church | Phone: (XXX) XXX-XXXX</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

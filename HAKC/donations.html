@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giving - HAKC</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>HAKC</h1>
+                <p class="tagline">House of Apostolic Kingdom Church</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="sermons.html">Sermons</a></li>
+                <li><a href="devotions.html">Devotions</a></li>
+                <li><a href="donations.html" class="active">Giving</a></li>
+                <li><a href="prayers.html">Prayer</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Giving & Donations</h1>
+            <p>Support the mission and ministry of HAKC</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="content" id="main">
+        <div class="container">
+            <!-- Giving Message -->
+            <div class="giving-intro">
+                <h2>Why Give?</h2>
+                <p>Your generous giving enables HAKC to continue our mission of spreading the Gospel, serving our community, and supporting our members. Every donation helps us maintain our facilities, support ministries, and reach those in need.</p>
+            </div>
+
+            <!-- Donation Methods -->
+            <div class="donation-methods">
+                <h2>Ways to Give</h2>
+                
+                <div class="methods-grid">
+                    <!-- Online Giving -->
+                    <div class="method-card">
+                        <h3>💳 Online Giving</h3>
+                        <p>Secure online donations through our payment system.</p>
+                        <button class="btn btn-primary" onclick="showDonationForm()">Donate Now</button>
+                    </div>
+
+                    <!-- Mobile App -->
+                    <div class="method-card">
+                        <h3>📱 Mobile Giving</h3>
+                        <p>Text "HAKC" to [GIVE] to give directly from your phone.</p>
+                        <p class="method-subtext">Available 24/7</p>
+                    </div>
+
+                    <!-- In-Person -->
+                    <div class="method-card">
+                        <h3>🏪 In-Person Giving</h3>
+                        <p>Give during our Sunday worship services or to designated offering boxes.</p>
+                        <p class="method-subtext">Every Sunday 10:00 AM</p>
+                    </div>
+
+                    <!-- Bank Transfer -->
+                    <div class="method-card">
+                        <h3>🏦 Bank Transfer</h3>
+                        <p>Set up automatic recurring donations.</p>
+                        <button class="btn btn-secondary" onclick="showBankInfo()">Get Bank Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Donation Form (Hidden by default) -->
+            <div id="donationForm" class="donation-form hidden">
+                <h3>Make a Donation</h3>
+                <form onsubmit="handleDonation(event)">
+                    <div class="form-group">
+                        <label for="donorName">Your Name</label>
+                        <input type="text" id="donorName" name="donorName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="donorEmail">Email Address</label>
+                        <input type="email" id="donorEmail" name="donorEmail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Donation Amount ($)</label>
+                        <input type="number" id="amount" name="amount" min="1" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fund">Choose a Fund</label>
+                        <select id="fund" name="fund">
+                            <option value="general">General Fund</option>
+                            <option value="building">Building Fund</option>
+                            <option value="missions">Missions Fund</option>
+                            <option value="youth">Youth Ministry</option>
+                            <option value="community">Community Outreach</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recurring">
+                            <input type="checkbox" id="recurring" name="recurring">
+                            Make this a recurring monthly donation
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="anonymous">
+                            <input type="checkbox" id="anonymous" name="anonymous">
+                            Make this donation anonymous
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Complete Donation</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideDonationForm()">Cancel</button>
+                    </div>
+                </form>
+                <p class="form-note">Note: For demonstration purposes, actual payment processing would be integrated. Consider using Stripe, PayPal, or another payment processor for real transactions.</p>
+            </div>
+
+            <!-- Fund Information -->
+            <div class="funds-info">
+                <h2>Where Your Gifts Go</h2>
+                
+                <div class="funds-grid">
+                    <div class="fund-card">
+                        <h4>🙏 General Fund</h4>
+                        <p>Supports day-to-day operations, utilities, and staff.</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 75%;"></div>
+                        </div>
+                        <p class="fund-stat">75% funded this month</p>
+                    </div>
+
+                    <div class="fund-card">
+                        <h4>🏢 Building Fund</h4>
+                        <p>Maintenance, repairs, and facility improvements.</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 45%;"></div>
+                        </div>
+                        <p class="fund-stat">45% funded this month</p>
+                    </div>
+
+                    <div class="fund-card">
+                        <h4>🌍 Missions Fund</h4>
+                        <p>Supporting global and local mission work.</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 60%;"></div>
+                        </div>
+                        <p class="fund-stat">60% funded this month</p>
+                    </div>
+
+                    <div class="fund-card">
+                        <h4>👨‍👩‍👧‍👦 Community Outreach</h4>
+                        <p>Serving and helping those in our community.</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 50%;"></div>
+                        </div>
+                        <p class="fund-stat">50% funded this month</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tax Information -->
+            <div class="tax-info">
+                <h3>Tax Information</h3>
+                <p>HAKC is a 501(c)(3) non-profit organization. Your donations may be tax-deductible. Our Tax ID is: XX-XXXXXXX. Please consult your tax professional or contact us for more information.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 House of Apostolic Kingdom Church (HAKC). All rights reserved.</p>
+            <p>Contact: info@hakc.church | Phone: (XXX) XXX-XXXX</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
